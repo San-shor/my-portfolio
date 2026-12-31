@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-const siteUrl = 'https://sanjida-akter.vercel.app';
+const siteUrl = 'https://sanshor-portfolio.vercel.app';
 const siteTitle = 'Sanjida Akter — Software Engineer & Frontend Developer';
 const siteDescription =
   'Software engineer building modern web experiences with React, Next.js, and TypeScript. B.Sc. in CSE from East West University. Available for freelance and full-time roles.';
@@ -56,7 +56,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    creator: '@sanjida',
   },
   robots: {
     index: true,
@@ -76,10 +75,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
-  ],
+  themeColor: '#ffffff',
 };
 
 const personSchema = {
@@ -94,16 +90,13 @@ const personSchema = {
     '@type': 'CollegeOrUniversity',
     name: 'East West University',
   },
-  worksFor: {
-    '@type': 'Organization',
-    name: 'SELISE Digital Platforms',
-  },
   knowsAbout: [
     'React',
     'Next.js',
     'TypeScript',
     'JavaScript',
     'Node.js',
+    'Laravel',
     'Tailwind CSS',
     'Frontend Development',
     'Unit Testing',

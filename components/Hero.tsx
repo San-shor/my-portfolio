@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 const socialLinks = [
@@ -47,11 +48,44 @@ const socialLinks = [
   },
 ];
 
+function BrowserFrame({
+  src,
+  alt,
+  className,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+}) {
+  return (
+    <div
+      className={`overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl shadow-neutral-900/15 ${className}`}>
+      <div
+        aria-hidden
+        className='flex h-7 items-center gap-1.5 border-b border-neutral-200 bg-neutral-50 px-3'>
+        <span className='h-2 w-2 rounded-full bg-neutral-300' />
+        <span className='h-2 w-2 rounded-full bg-neutral-300' />
+        <span className='h-2 w-2 rounded-full bg-neutral-300' />
+      </div>
+      <div className='relative aspect-16/10'>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority
+          className='object-cover object-top'
+          sizes='(max-width: 1024px) 90vw, 45vw'
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function Hero() {
   return (
     <section
       id='home'
-      className='min-h-[calc(100dvh-4rem)] flex flex-col justify-center px-4 sm:px-6 lg:px-8 scroll-mt-24 relative overflow-hidden pb-12 sm:pb-16 md:pb-20 pt-6 sm:pt-0'>
+      className='min-h-[calc(100dvh-4rem)] flex flex-col justify-center px-4 sm:px-6 lg:px-8 scroll-mt-24 relative overflow-hidden py-10 sm:py-14'>
       <div
         aria-hidden
         className='absolute inset-0 bg-linear-to-b from-neutral-50 via-white to-neutral-100/80'
@@ -73,7 +107,8 @@ export default function Hero() {
         className='absolute inset-0 bg-[linear-gradient(to_right,rgba(10,10,10,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(10,10,10,0.04)_1px,transparent_1px)] bg-size-[36px_36px] mask-[radial-gradient(ellipse_at_center,black,transparent_70%)]'
       />
 
-      <div className='relative z-10 w-full max-w-3xl mx-auto text-center px-0'>
+      <div className='relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] items-center gap-12 lg:gap-14'>
+        <div className='min-w-0 text-center lg:text-left'>
         <div className='inline-flex max-w-full flex-wrap items-center justify-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-white border border-neutral-200 shadow-sm text-xs sm:text-sm text-neutral-700 mb-6 sm:mb-8'>
           <span className='relative flex h-2 w-2 shrink-0'>
             <span className='absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75 animate-ping' />
@@ -84,13 +119,13 @@ export default function Hero() {
           </span>
         </div>
 
-        <h1 className='text-[clamp(2rem,8vw,4.5rem)] font-bold text-neutral-950 mb-4 sm:mb-5 leading-[1.05] tracking-tight text-balance'>
+        <h1 className='text-[clamp(2rem,8vw,3.75rem)] font-bold text-neutral-950 mb-4 sm:mb-5 leading-[1.05] tracking-tight text-balance'>
           Building fast, reliable web experiences
           <span className='block mt-1 sm:mt-2 text-neutral-500 font-semibold'>
             with React &amp; Next.js
           </span>
         </h1>
-        <p className='text-sm sm:text-base md:text-lg text-neutral-600 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed text-pretty px-1'>
+        <p className='text-sm sm:text-base md:text-lg text-neutral-600 mb-8 sm:mb-10 max-w-2xl mx-auto lg:mx-0 leading-relaxed text-pretty'>
           I&apos;m{' '}
           <span className='text-neutral-950 font-semibold'>Sanjida Akter</span>,
           a software engineer who designs and ships polished, well-tested
@@ -98,7 +133,7 @@ export default function Hero() {
           products that look great and stay maintainable.
         </p>
 
-        <div className='flex w-full max-w-md mx-auto flex-col sm:flex-row sm:justify-center gap-3 sm:gap-4'>
+        <div className='flex w-full max-w-md mx-auto lg:mx-0 flex-col sm:flex-row sm:justify-center lg:justify-start gap-3 sm:gap-4'>
           <Link
             href='#projects'
             className='inline-flex min-h-11 items-center justify-center gap-2 bg-neutral-950 text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl hover:bg-neutral-800 transition font-medium text-sm sm:text-base shadow-lg shadow-neutral-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 w-full sm:w-auto'>
@@ -111,7 +146,7 @@ export default function Hero() {
           </Link>
         </div>
 
-        <div className='mt-8 sm:mt-10 flex flex-col items-center gap-3'>
+        <div className='mt-8 sm:mt-10 flex flex-col items-center lg:items-start gap-3'>
           <p className='text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400'>
             Find me on
           </p>
@@ -134,14 +169,25 @@ export default function Hero() {
             ))}
           </ul>
         </div>
+        </div>
+
+        <Link
+          href='#projects'
+          aria-label='See my projects'
+          className='relative block w-full max-w-xl mx-auto lg:max-w-none pb-[18%] rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-4'>
+          <BrowserFrame
+            src='/projects/quick-serve.png'
+            alt='Quick Serve home services booking website'
+            className='w-[88%]'
+          />
+          <BrowserFrame
+            src='/projects/ember-oak.png'
+            alt='Ember & Oak Coffee café website'
+            className='absolute bottom-0 right-0 w-[58%]'
+          />
+        </Link>
       </div>
 
-      <div
-        aria-hidden
-        className='hidden sm:flex pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-neutral-400'>
-        <span className='text-[10px] uppercase tracking-[0.25em]'>Scroll</span>
-        <span className='block h-8 w-px bg-linear-to-b from-neutral-400/80 to-transparent' />
-      </div>
     </section>
   );
 }

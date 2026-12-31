@@ -78,7 +78,7 @@ export default function Contact() {
         <header className='text-center mb-10 sm:mb-12'>
           <div className='flex items-center justify-center gap-3 mb-3 sm:mb-4'>
             <span className='font-mono text-[11px] tabular-nums text-neutral-400 shrink-0'>
-              06
+              05
             </span>
             <span className='h-px w-10 bg-neutral-300 shrink-0' aria-hidden />
             <span className='text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500 shrink-0'>

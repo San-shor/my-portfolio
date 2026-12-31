@@ -5,7 +5,7 @@ const skillGroups = [
   },
   {
     label: 'Backend',
-    items: ['Node.js', 'Express', 'MongoDB', 'MySQL'],
+    items: ['Node.js', 'Express', 'Laravel', 'PHP', 'MySQL', 'MongoDB'],
   },
   {
     label: 'Tooling & practices',
@@ -15,7 +15,7 @@ const skillGroups = [
 
 const stats = [
   { value: '1+', label: 'Years of professional experience' },
-  { value: '6+', label: 'Shipped projects' },
+  { value: '8', label: 'Projects on this page' },
   { value: 'CSE', label: 'B.Sc. — East West University' },
 ];
 
@@ -35,7 +35,7 @@ export default function About() {
           <div className='lg:flex-1 lg:max-w-[min(100%,58%)] min-w-0'>
             <div className='flex items-center gap-3 mb-4 sm:mb-5'>
               <span className='font-mono text-[11px] tabular-nums text-neutral-400 shrink-0'>
-                01
+                02
               </span>
               <span className='h-px flex-1 max-w-16 bg-neutral-300 min-w-0' aria-hidden />
               <span className='text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500 shrink-0'>
@@ -106,9 +106,6 @@ export default function About() {
           <div className='lg:col-span-2 min-w-0'>
             <div className='h-full rounded-[1.25rem] border border-neutral-200 bg-white px-4 py-7 sm:px-6 sm:py-8 md:px-7 md:py-9'>
               <div className='flex items-center gap-3 mb-5 sm:mb-6'>
-                <span className='font-mono text-[11px] tabular-nums text-neutral-400'>
-                  02
-                </span>
                 <span className='h-px w-8 bg-neutral-200 shrink-0' aria-hidden />
                 <h3 className='text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500'>
                   Stack

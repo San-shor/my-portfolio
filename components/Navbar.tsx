@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react';
 
 const navItems = [
   { label: 'Home', href: '#home' },
+  { label: 'Projects', href: '#projects' },
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
 ] as const;
 
 function MenuIcon() {

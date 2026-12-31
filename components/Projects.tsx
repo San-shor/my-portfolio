@@ -26,6 +26,18 @@ const projects: Project[] = [
     featured: true,
   },
   {
+    id: 8,
+    title: 'Ember & Oak Coffee',
+    role: 'Full stack · Next.js & AI',
+    description:
+      'Sample café website with an AI chat assistant that answers customer questions. The content is managed in Sanity, so it can be updated without touching code.',
+    image: '/projects/ember-oak.png',
+    tags: ['Next.js', 'TypeScript', 'Sanity CMS', 'Gemini API'],
+    github: 'https://github.com/San-shor/ember-oak-coffee',
+    demo: 'https://ember-oak-coffee-sandy.vercel.app',
+    featured: true,
+  },
+  {
     id: 1,
     title: 'NestFind App',
     role: 'Frontend · Next.js',
@@ -78,7 +90,8 @@ const projects: Project[] = [
     image: '/projects/spacex.png',
     tags: ['Svelte', 'Flowbite'],
     github: 'https://github.com/San-shor/spaceX-app',
-    demo: 'https://space-x-app-ten.vercel.app',
+    // Live demo is timing out; restore https://space-x-app-ten.vercel.app once it loads again.
+    demo: '#',
   },
   {
     id: 6,
@@ -86,7 +99,7 @@ const projects: Project[] = [
     role: 'Frontend · React',
     description:
       'A simple task management UI with a focused workflow for organizing tasks and staying productive.',
-    image: null,
+    image: '/projects/taskify.png',
     tags: ['React', 'LocalStorage', 'Tailwind CSS'],
     github: 'https://github.com/San-shor/Task_Application',
     demo: 'https://san-shor-taskify.netlify.app/',
@@ -127,7 +140,7 @@ export default function Projects() {
         <header className='mb-10 sm:mb-12 lg:mb-14 max-w-2xl'>
           <div className='flex items-center gap-3 mb-3 sm:mb-4'>
             <span className='font-mono text-[11px] tabular-nums text-neutral-400 shrink-0'>
-              05
+              01
             </span>
             <span className='h-px w-10 bg-neutral-300 shrink-0' aria-hidden />
             <span className='text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500 shrink-0'>
