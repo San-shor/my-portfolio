@@ -14,7 +14,7 @@ const skillGroups = [
 ];
 
 const stats = [
-  { value: '1+', label: 'Years of professional experience' },
+  { value: '2023–24', label: 'Frontend work at SELISE' },
   { value: '8', label: 'Projects on this page' },
   { value: 'CSE', label: 'B.Sc. — East West University' },
 ];
