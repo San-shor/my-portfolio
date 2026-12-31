@@ -9,9 +9,22 @@ type Project = {
   tags: string[];
   github: string;
   demo: string;
+  featured?: boolean;
 };
 
 const projects: Project[] = [
+  {
+    id: 7,
+    title: 'Quick Serve',
+    role: 'Full stack · React & Laravel',
+    description:
+      'Home services booking platform where customers find ID-verified workers, see prices up front, and book online. Includes separate customer, worker, moderator, and admin roles, plus SSLCommerz payments in test mode.',
+    image: '/projects/quick-serve.png',
+    tags: ['React', 'Tailwind CSS', 'TanStack Query', 'Laravel', 'MySQL', 'JWT'],
+    github: 'https://github.com/San-shor/quick-serve-react',
+    demo: 'https://quickserve-woad.vercel.app',
+    featured: true,
+  },
   {
     id: 1,
     title: 'NestFind App',
@@ -134,15 +147,24 @@ export default function Projects() {
           {projects.map((project) => (
             <article
               key={project.id}
-              className='group flex flex-col h-full min-w-0 rounded-2xl border border-neutral-200 bg-white shadow-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-neutral-300 hover:-translate-y-1'>
-              <div className='relative aspect-16/10 w-full shrink-0 border-b border-neutral-200 bg-neutral-100 overflow-hidden'>
+              className={`group flex flex-col h-full min-w-0 rounded-2xl border border-neutral-200 bg-white shadow-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-neutral-300 hover:-translate-y-1 ${
+                project.featured ? 'sm:col-span-full lg:flex-row' : ''
+              }`}>
+              <div
+                className={`relative aspect-16/10 w-full shrink-0 border-b border-neutral-200 bg-neutral-100 overflow-hidden ${
+                  project.featured ? 'lg:w-3/5 lg:border-b-0 lg:border-r' : ''
+                }`}>
                 {project.image ? (
                   <Image
                     src={project.image}
                     alt={`${project.title} screenshot`}
                     fill
                     className='object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]'
-                    sizes='(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw'
+                    sizes={
+                      project.featured
+                        ? '(max-width: 1024px) 100vw, 60vw'
+                        : '(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw'
+                    }
                   />
                 ) : (
                   <>
@@ -162,14 +184,23 @@ export default function Projects() {
                   className='pointer-events-none absolute inset-0 bg-linear-to-t from-neutral-950/15 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100'
                 />
               </div>
-              <div className='flex flex-1 flex-col p-4 sm:p-6 min-w-0'>
+              <div
+                className={`flex flex-1 flex-col p-4 sm:p-6 min-w-0 ${
+                  project.featured ? 'lg:justify-center lg:p-10' : ''
+                }`}>
                 <p className='text-[11px] font-semibold uppercase tracking-[0.18em] text-neutral-400 mb-2'>
                   {project.role}
                 </p>
-                <h3 className='text-base sm:text-lg font-bold text-neutral-950 mb-2 leading-snug text-balance'>
+                <h3
+                  className={`font-bold text-neutral-950 mb-2 leading-snug text-balance ${
+                    project.featured ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'
+                  }`}>
                   {project.title}
                 </h3>
-                <p className='text-neutral-600 text-xs sm:text-sm leading-relaxed mb-4 flex-1 text-pretty'>
+                <p
+                  className={`text-neutral-600 leading-relaxed mb-4 text-pretty ${
+                    project.featured ? 'text-sm sm:text-base' : 'flex-1 text-xs sm:text-sm'
+                  }`}>
                   {project.description}
                 </p>
                 <div className='flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-5'>
@@ -181,7 +212,10 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-                <div className='flex flex-wrap gap-x-4 gap-y-2 mt-auto pt-3 border-t border-neutral-100'>
+                <div
+                  className={`flex flex-wrap gap-x-4 gap-y-2 pt-3 border-t border-neutral-100 ${
+                    project.featured ? 'mt-auto lg:mt-0' : 'mt-auto'
+                  }`}>
                   <a
                     href={project.github}
                     className='group/link text-sm font-medium text-neutral-950 hover:underline underline-offset-4 inline-flex min-h-11 items-center gap-1.5 py-1'
